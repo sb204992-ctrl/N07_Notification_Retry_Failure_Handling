@@ -1,0 +1,1 @@
+{"event": "email_send", "attempts": 3, "status": "failed", "reason": "bounce", "timestamp": "2026-06-25 14:07:42.868404", "logged": true}

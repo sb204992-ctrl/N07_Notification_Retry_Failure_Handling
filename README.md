@@ -46,6 +46,13 @@ Run the following command:
 
 python main.py
 
+## Retry Logic
+
+The retry mechanism is implemented in `retry_handler.py` using exponential backoff.
+
+```python
+wait_time = 2 ** attempt
+
 Sample Success Output
 
 {

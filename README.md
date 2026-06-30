@@ -48,11 +48,21 @@ python main.py
 
 Retry Logic
 
-The retry mechanism is implemented in `retry_handler.py` using exponential backoff.
+The retry mechanism is implemented in retry_handler.py using exponential backoff.
 
-```python
+Formula:
 wait_time = 2 ** attempt
-```
+
+The waiting time increases after every failed attempt before retrying the notification.
+
+Example:
+Attempt 1 → Wait 2 seconds
+Attempt 2 → Wait 4 seconds
+Attempt 3 → Wait 8 seconds
+
+If all retry attempts fail, the notification details are stored in failed_logs.json.
+
+
 
 Sample Success Output
 
@@ -74,4 +84,4 @@ Sample Failure Output
 
 Conclusion
 
-This project implements a notification retry and failure handling system using Python.
+This project demonstrates a Notification Retry and Failure Handling system using Python.It retries failed notifications using exponential backoff and logs permanent failures into a JSON file.

@@ -1,6 +1,8 @@
 import json
-
+import os
 from datetime import datetime
+
+LOG_FILE = "failed_logs.json"
 
 def log_failure(event, attempts, reason):
 
@@ -13,10 +15,21 @@ def log_failure(event, attempts, reason):
         "logged": True
     }
 
-    with open("failed_logs.json", "a") as file:
+    # Read existing logs
+    if os.path.exists(LOG_FILE):
+        try:
+            with open(LOG_FILE, "r") as file:
+                logs = json.load(file)
+        except (json.JSONDecodeError, FileNotFoundError):
+            logs = []
+    else:
+        logs = []
 
-        json.dump(data, file)
+    # Add new log
+    logs.append(data)
 
-        file.write("\n")
+    # Write back as valid JSON array
+    with open(LOG_FILE, "w") as file:
+        json.dump(logs, file, indent=4)
 
     return data
